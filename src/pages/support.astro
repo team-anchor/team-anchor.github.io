@@ -1,0 +1,97 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="Support — Anchor"
+  description="Get help with Anchor: contact support, delete your data, recover a lost invite, or set up the iMessage importer."
+>
+  <article class="support">
+    <h1>Support</h1>
+    <p class="lede">
+      We're a small team. There's no ticketing system at v0 — just email. We read every message and reply
+      personally, usually within one business day.
+    </p>
+
+    <section>
+      <h2>Contact us</h2>
+      <p>
+        Email <a href="mailto:support@team-anchor.com">support@team-anchor.com</a>. Tell us what device
+        you're on (iPhone, Android, Mac), what you were trying to do, and what happened.
+      </p>
+    </section>
+
+    <section>
+      <h2>Delete my data</h2>
+      <p>
+        You can wipe everything Anchor knows about you from inside the app. Open
+        <strong>Settings &rarr; Forget Everything</strong>. This deletes your account, your imported
+        chat history, your Reflect conversations, and your private Memory Bank from our servers.
+        The action is irreversible and takes effect immediately.
+      </p>
+      <p>
+        If you can't reach the in-app control (lost device, can't sign in), email
+        <a href="mailto:support@team-anchor.com">support@team-anchor.com</a> from the address tied to
+        your account and we'll process the deletion for you.
+      </p>
+    </section>
+
+    <section>
+      <h2>Lost my invite</h2>
+      <p>
+        Invites are issued by your partner from inside their app — Anchor doesn't have an admin tool
+        to recover or reissue them. Ask your partner to open Anchor, go to <strong>Together &rarr; Invite</strong>,
+        and send you a fresh invite link. Old links can be revoked and replaced at any time.
+      </p>
+    </section>
+
+    <section>
+      <h2>iMessage import help</h2>
+      <p>
+        iMessage history lives in a database on your Mac that iOS can't read directly. To bring it
+        into Anchor, install <a href="/mac">AnchorImporter for macOS</a> — a small notarized helper
+        app that reads your iMessage thread with your partner, normalizes it, and uploads it to your
+        Anchor account using the same secure pipeline as the iOS share extension.
+      </p>
+      <p>
+        AnchorImporter requires Full Disk Access (macOS will prompt you in System Settings the first
+        time you launch it). It's distributed as a `.dmg` from team-anchor.com — not the Mac App
+        Store, because the App Store sandbox blocks the iMessage database on purpose.
+      </p>
+    </section>
+
+    <section>
+      <h2>No ticketing system</h2>
+      <p>
+        We deliberately don't run a ticket portal at v0. Email is the only channel. If you don't
+        hear back within two business days, please resend — your message may have been caught by a
+        filter.
+      </p>
+    </section>
+  </article>
+
+  <style>
+    .support {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: var(--s5);
+    }
+    .support h1 {
+      margin-bottom: var(--s3);
+    }
+    .support .lede {
+      color: var(--ink-7);
+      font-size: 1.125rem;
+      margin-bottom: var(--s8);
+    }
+    .support section {
+      margin-bottom: var(--s8);
+    }
+    .support h2 {
+      margin-bottom: var(--s3);
+    }
+    .support p {
+      margin-bottom: var(--s3);
+    }
+  </style>
+</Base>

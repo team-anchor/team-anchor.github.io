@@ -2,8 +2,177 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Anchor" description="A calmer place for couples to talk. Coming soon.">
-  <h1>Anchor</h1>
-  <p>A calmer place for couples to talk. Anchor is a communication coach — not a therapist, and not medical advice.</p>
-  <p>The full marketing site lands with E29. This page is the scaffold stub from T29.2.</p>
+<Base
+  title="Anchor — a calmer place for couples to talk"
+  description="Anchor is a communication coach for couples, grounded in your actual chat history. Reflect privately, then talk Together with your partner. Not a therapist, not medical advice."
+>
+  <section class="hero">
+    <p class="eyebrow">Anchor</p>
+    <h1>A calmer place for couples to talk.</h1>
+    <p class="lede">
+      Anchor is a communication coach that sits in your conversation — grounded in
+      your real chat history, here to help you understand each other better.
+    </p>
+    <div class="cta-row">
+      <a href="#" class="badge" aria-label="Download Anchor on the App Store">
+        <img src="/badges/app-store.svg" alt="Download on the App Store" width="180" height="60" />
+      </a>
+      <a href="#" class="badge" aria-label="Get Anchor on Google Play">
+        <img src="/badges/google-play.svg" alt="Get it on Google Play" width="180" height="60" />
+      </a>
+    </div>
+    <p class="footnote">
+      Anchor is a communication coach, not a therapist. It does not provide medical or
+      therapeutic advice.
+    </p>
+  </section>
+
+  <section class="surfaces">
+    <h2>Two places to talk. One coach who knows your story.</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Reflect</h3>
+        <p class="card-tag">Private — just you and the coach.</p>
+        <p>
+          Import your WhatsApp or iMessage history and start right away. Reflect is
+          your private space to process a hard moment, draft what you want to say,
+          or just be heard. Your partner never sees Reflect.
+        </p>
+      </article>
+      <article class="card">
+        <h3>Together</h3>
+        <p class="card-tag">Joint — you, your partner, and the coach.</p>
+        <p>
+          When you're ready, invite your partner. Together is a shared chat where
+          the coach is in the room with both of you — never adjudicating, never
+          taking sides, helping you hear each other.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="importer">
+    <h2>Bringing your story with you.</h2>
+    <p>
+      Anchor is grounded in your actual chat history — not a blank slate. On a Mac?
+      Use AnchorImporter to bring your iMessage thread across in one step.
+    </p>
+    <p>
+      <a href="/mac" class="cta-link">Download AnchorImporter for macOS &rarr;</a>
+    </p>
+  </section>
 </Base>
+
+<style>
+  .hero {
+    padding: var(--s14) 0 var(--s10);
+  }
+  .eyebrow {
+    margin: 0 0 var(--s2);
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.875rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--ink-9);
+    max-width: 22ch;
+  }
+  .lede {
+    font-size: 1.125rem;
+    color: var(--ink-7);
+    max-width: 56ch;
+    margin: 0 0 var(--s8);
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s4);
+    margin-bottom: var(--s6);
+  }
+  .badge {
+    display: inline-block;
+    border-radius: var(--r2);
+    text-decoration: none;
+    transition: transform var(--dur-fast) var(--ease-standard);
+  }
+  .badge:hover {
+    transform: translateY(-1px);
+  }
+  .badge img {
+    display: block;
+  }
+  .footnote {
+    color: var(--ink-5);
+    font-size: 0.875rem;
+    max-width: 56ch;
+  }
+
+  .surfaces {
+    padding: var(--s10) 0;
+    border-top: 1px solid var(--ink-1);
+  }
+  .surfaces h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--ink-9);
+    margin-bottom: var(--s8);
+    max-width: 28ch;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--s5);
+  }
+  .card {
+    background: var(--paper-0);
+    border: 1px solid var(--ink-1);
+    border-radius: var(--r3);
+    padding: var(--s6);
+  }
+  .card h3 {
+    margin: 0 0 var(--s2);
+    color: var(--ink-9);
+    font-size: 1.25rem;
+  }
+  .card-tag {
+    margin: 0 0 var(--s4);
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .card p:last-child {
+    margin-bottom: 0;
+    color: var(--ink-7);
+  }
+
+  .importer {
+    padding: var(--s10) 0 var(--s14);
+    border-top: 1px solid var(--ink-1);
+  }
+  .importer h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--ink-9);
+    margin-bottom: var(--s4);
+  }
+  .importer p {
+    color: var(--ink-7);
+    max-width: 56ch;
+    margin: 0 0 var(--s4);
+  }
+  .cta-link {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--accent-on);
+    padding: var(--s3) var(--s5);
+    border-radius: var(--r-pill);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background var(--dur-fast) var(--ease-standard);
+  }
+  .cta-link:hover {
+    background: var(--accent-hover);
+    color: var(--accent-on);
+  }
+</style>

@@ -1,0 +1,124 @@
+/* ================================================================
+   Anchor brand tokens.
+   Mirrored from docs/design/preview/styles.css (which is itself
+   translated from docs/design/tokens.md). When tokens.md changes,
+   update both this file and the preview stylesheet.
+   ================================================================ */
+
+:root {
+  /* Paper */
+  --paper-0: #FBFBFA;
+  --paper-1: #F4F3F0;
+  --paper-2: #EAE8E3;
+  --paper-3: #D8D5CE;
+  /* Ink */
+  --ink-9: #0E1014;
+  --ink-7: #2E323B;
+  --ink-5: #5C616B;
+  --ink-3: #8E939D;
+  --ink-1: #C9CDD5;
+  /* Accent */
+  --accent: #0B4F6C;
+  --accent-hover: #0F5E80;
+  --accent-press: #073D54;
+  --accent-soft: #DCE7EC;
+  --accent-on: #FBFBFA;
+  /* Functional */
+  --positive: #2E6F5A;
+  --positive-soft: #E0EBE5;
+  --caution: #8B6B2C;
+  --caution-soft: #F3ECDD;
+  --critical: #8E2B2B;
+  --critical-soft: #F1DDDC;
+  --info: #2D5374;
+  --info-soft: #DEE6EF;
+  /* Misc */
+  --focus-ring: rgba(11, 79, 108, 0.4);
+  --overlay: rgba(14, 16, 20, 0.5);
+
+  /* Spacing (4px base) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s14: 56px;
+  --s20: 80px;
+
+  /* Radii */
+  --r1: 4px;
+  --r2: 8px;
+  --r3: 12px;
+  --r4: 16px;
+  --r5: 24px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --dur-instant: 80ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 320ms;
+  --dur-slowest: 480ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+[data-theme="dark"] {
+  --paper-0: #0E1014;
+  --paper-1: #16191F;
+  --paper-2: #20232B;
+  --paper-3: #2E323B;
+  --ink-9: #F4F3F0;
+  --ink-7: #C9CDD5;
+  --ink-5: #8E939D;
+  --ink-3: #5C616B;
+  --ink-1: #2E323B;
+  --accent: #6FA8C2;
+  --accent-hover: #85B7CD;
+  --accent-press: #5891AD;
+  --accent-soft: #1B2E38;
+  --accent-on: #0E1014;
+  --positive: #6FA38A;
+  --positive-soft: #1F2D27;
+  --caution: #C9A063;
+  --caution-soft: #2C2519;
+  --critical: #D87575;
+  --critical-soft: #2C1B1B;
+  --info: #6B92B5;
+  --info-soft: #1B2530;
+  --focus-ring: rgba(111, 168, 194, 0.5);
+  --overlay: rgba(14, 16, 20, 0.7);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper-0: #0E1014;
+    --paper-1: #16191F;
+    --paper-2: #20232B;
+    --paper-3: #2E323B;
+    --ink-9: #F4F3F0;
+    --ink-7: #C9CDD5;
+    --ink-5: #8E939D;
+    --ink-3: #5C616B;
+    --ink-1: #2E323B;
+    --accent: #6FA8C2;
+    --accent-hover: #85B7CD;
+    --accent-press: #5891AD;
+    --accent-soft: #1B2E38;
+    --accent-on: #0E1014;
+    --positive: #6FA38A;
+    --positive-soft: #1F2D27;
+    --caution: #C9A063;
+    --caution-soft: #2C2519;
+    --critical: #D87575;
+    --critical-soft: #2C1B1B;
+    --info: #6B92B5;
+    --info-soft: #1B2530;
+    --focus-ring: rgba(111, 168, 194, 0.5);
+    --overlay: rgba(14, 16, 20, 0.7);
+  }
+}

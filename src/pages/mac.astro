@@ -1,0 +1,192 @@
+---
+import Base from "../layouts/Base.astro";
+
+// AnchorImporter download page (T29.7).
+//
+// AnchorImporter is the notarized macOS helper that imports an iMessage
+// thread from ~/Library/Messages/chat.db and uploads it via the same
+// /imports/sign + /imports/parse?kind=imessage endpoints the iOS app uses.
+// Distributed as a .dmg from team-anchor.com (NOT the Mac App Store —
+// sandbox blocks chat.db access). See docs/adr/008-macos-helper-imessage-import.md.
+//
+// TODO(release): the download URL below points at the GitHub Releases
+// "latest" alias produced by T18.10. The SHA-256 placeholder below
+// (<SHA256_FROM_RELEASE>) must be replaced with the value emitted by the
+// notarization + release pipeline on each release. A follow-up will wire
+// this up automatically (e.g. fetched at build time from the release
+// metadata) — for now it is a manual swap per release.
+
+const downloadUrl =
+  "https://github.com/team-anchor/anchor/releases/latest/download/AnchorImporter.dmg";
+
+// TODO(release): replace on every release. Keep the placeholder string
+// stable so the swap is a single search-and-replace.
+const sha256 = "<SHA256_FROM_RELEASE>";
+---
+
+<Base
+  title="AnchorImporter for macOS"
+  description="Download AnchorImporter, the notarized macOS helper that imports your iMessage history into Anchor."
+>
+  <section class="hero">
+    <h1>AnchorImporter for macOS</h1>
+    <p class="lede">
+      AnchorImporter is a small notarized macOS app that imports your
+      iMessage thread with your partner into Anchor. It runs once, uploads
+      over an encrypted connection, and then you can quit it.
+    </p>
+
+    <p class="cta-row">
+      <a class="cta" href={downloadUrl} rel="noopener">
+        Download AnchorImporter for macOS
+      </a>
+    </p>
+    <p class="meta">Latest version &middot; macOS 14 (Sonoma) or later.</p>
+  </section>
+
+  <section>
+    <h2>Verify your download</h2>
+    <p>
+      Verify download integrity: compare the SHA-256 below with the output
+      of <code>shasum -a 256 AnchorImporter.dmg</code> in Terminal. If the
+      values do not match, do not open the file — re-download or contact
+      support.
+    </p>
+    <pre class="sha"><code>{sha256}  AnchorImporter.dmg</code></pre>
+  </section>
+
+  <section>
+    <h2>Grant Full Disk Access</h2>
+    <p>
+      AnchorImporter reads your local iMessage database
+      (<code>~/Library/Messages/chat.db</code>). macOS protects that file
+      behind Full Disk Access, so you'll need to grant permission before
+      the importer can run.
+    </p>
+
+    <ol class="steps">
+      <li>
+        <h3>1. Open Full Disk Access</h3>
+        <p>
+          Open <strong>System Settings</strong>, then go to
+          <strong>Privacy &amp; Security</strong> &rarr;
+          <strong>Full Disk Access</strong>.
+        </p>
+        <figure>
+          <img
+            src="/mac-screenshots/fda-step1-system-settings.png"
+            alt="System Settings showing the Full Disk Access pane under Privacy & Security."
+            width="720"
+            height="450"
+            loading="lazy"
+          />
+        </figure>
+      </li>
+
+      <li>
+        <h3>2. Add AnchorImporter</h3>
+        <p>
+          Click the <strong>+</strong> button, locate
+          <strong>AnchorImporter</strong> in your Applications folder, and
+          add it to the list. Make sure the toggle next to it is on.
+        </p>
+        <figure>
+          <img
+            src="/mac-screenshots/fda-step2-add-importer.png"
+            alt="The macOS file picker with AnchorImporter selected from the Applications folder."
+            width="720"
+            height="450"
+            loading="lazy"
+          />
+        </figure>
+      </li>
+
+      <li>
+        <h3>3. Restart AnchorImporter</h3>
+        <p>
+          Quit AnchorImporter if it is running and open it again. The
+          permission only takes effect on the next launch.
+        </p>
+        <figure>
+          <img
+            src="/mac-screenshots/fda-step3-restart.png"
+            alt="AnchorImporter listed in Full Disk Access with its toggle switched on."
+            width="720"
+            height="450"
+            loading="lazy"
+          />
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>System requirements</h2>
+    <ul>
+      <li>macOS 14 (Sonoma) or later.</li>
+      <li>Apple silicon or Intel Mac.</li>
+      <li>The Messages app signed in to the iCloud account that holds the conversation you want to import.</li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--s5);
+  }
+  h1 {
+    margin-bottom: var(--s3);
+  }
+  h2 {
+    margin-top: var(--s8);
+  }
+  .lede {
+    font-size: 1.125rem;
+    color: var(--ink-7);
+  }
+  .cta-row {
+    margin-top: var(--s5);
+  }
+  .cta {
+    display: inline-block;
+    padding: var(--s3) var(--s5);
+    background: var(--ink-9);
+    color: var(--paper, #fff);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .meta {
+    color: var(--ink-5);
+    font-size: 0.9375rem;
+    margin-top: var(--s2);
+  }
+  .sha {
+    background: var(--ink-1);
+    padding: var(--s3);
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 0.875rem;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+  }
+  .steps > li {
+    margin-top: var(--s6);
+  }
+  .steps h3 {
+    margin: 0 0 var(--s2) 0;
+  }
+  figure {
+    margin: var(--s3) 0 0 0;
+  }
+  figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--ink-1);
+    border-radius: 6px;
+  }
+</style>

@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 
 // Static-only output. No runtime JS framework integrations.
 // Cloudflare Pages serves the contents of ./dist directly.
@@ -11,4 +12,5 @@ export default defineConfig({
   build: {
     format: "directory",
   },
+  integrations: [sitemap()],
 });

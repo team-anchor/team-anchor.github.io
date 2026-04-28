@@ -16,12 +16,17 @@ import "../styles/base.css";
 interface Props {
   title?: string;
   description?: string;
+  ogImage?: string;
 }
 
 const {
   title = "Anchor — a calmer place to talk",
   description = "Anchor is a communication coach for couples. Not a therapist, not medical advice — just a calmer place to talk.",
+  ogImage = "/og/home.png",
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://team-anchor.com").toString();
+const ogImageURL = new URL(ogImage, Astro.site ?? "https://team-anchor.com").toString();
 ---
 
 <!doctype html>
@@ -32,6 +37,20 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Anchor" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
     <link rel="icon" href="/favicon.ico" sizes="any" />
   </head>
   <body>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Anchor">
+  <title>Anchor mark</title>
+  <!-- Tether-Diamond, auto-switching via prefers-color-scheme.
+       Use for WEB embeds (inline <svg> or modern <img>/<object>).
+       NOT for native iOS / macOS / Android — those platforms ignore
+       CSS media queries when rendering SVG; use anchor-light.svg or
+       anchor-dark.svg explicitly there.
+       Construction: see brand.md § Mark. -->
+  <style>
+    .a-bar { stroke: #0B4F6C; }
+    .a-tip { fill:   #0E1014; }
+    @media (prefers-color-scheme: dark) {
+      .a-bar { stroke: #6FA8C2; }
+      .a-tip { fill:   #F4F3F0; }
+    }
+  </style>
+  <line class="a-bar" x1="20" y1="50" x2="80" y2="50" stroke-width="8" stroke-linecap="round"/>
+  <rect class="a-tip" x="18" y="38" width="24" height="24" rx="3" transform="rotate(45 30 50)"/>
+  <rect class="a-tip" x="58" y="38" width="24" height="24" rx="3" transform="rotate(45 70 50)"/>
+</svg>

@@ -5,92 +5,251 @@ import Base from "../layouts/Base.astro";
 <Base
   title="Anchor — a calmer place for couples to talk"
   description="Anchor is a communication coach for couples, grounded in your actual chat history. Reflect privately, then talk Together with your partner. Not a therapist, not medical advice."
+  bare={true}
 >
+  <!-- Hero ---------------------------------------------------------------- -->
   <section class="hero">
-    <p class="eyebrow">Anchor</p>
-    <h1>A calmer place for couples to talk.</h1>
-    <p class="lede">
-      Anchor is a communication coach that sits in your conversation — grounded in
-      your real chat history, here to help you understand each other better.
-    </p>
-    <div class="cta-row">
-      <a href="#" class="badge" aria-label="Download Anchor on the App Store">
-        <img src="/badges/app-store.svg" alt="Download on the App Store" width="180" height="60" />
-      </a>
-      <a href="#" class="badge" aria-label="Get Anchor on Google Play">
-        <img src="/badges/google-play.svg" alt="Get it on Google Play" width="180" height="60" />
-      </a>
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Anchor &middot; for couples</p>
+        <h1>A calmer place for couples to talk.</h1>
+        <p class="lede">
+          A communication coach that sits in your conversation — grounded in
+          your real chat history, here to help you understand each other
+          better.
+        </p>
+
+        <div class="cta-row">
+          <a href="#" class="badge" aria-label="Download Anchor on the App Store">
+            <img src="/badges/app-store.svg" alt="Download on the App Store" width="180" height="60" />
+          </a>
+          <a href="#" class="badge" aria-label="Get Anchor on Google Play">
+            <img src="/badges/google-play.svg" alt="Get it on Google Play" width="180" height="60" />
+          </a>
+        </div>
+
+        <p class="footnote">
+          Anchor is a communication coach, not a therapist. It does not provide
+          medical or therapeutic advice.
+        </p>
+      </div>
+
+      <aside class="hero-art" aria-hidden="true">
+        <div class="scene">
+          <div class="scene-tab">
+            <span class="dot" aria-hidden="true"></span>
+            Together &middot; you, your partner, and the coach
+          </div>
+
+          <div class="bubble bubble-a">
+            <span class="who">You</span>
+            <p>I just felt unheard tonight.</p>
+          </div>
+
+          <div class="bubble bubble-b">
+            <span class="who">Partner</span>
+            <p>I didn't realize it landed that hard. I want to hear it.</p>
+          </div>
+
+          <div class="coach-chip">
+            <svg viewBox="0 0 100 100" width="14" height="14" aria-hidden="true">
+              <line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="10" stroke-linecap="round" />
+              <rect x="18" y="38" width="24" height="24" rx="3" transform="rotate(45 30 50)" fill="currentColor" />
+              <rect x="58" y="38" width="24" height="24" rx="3" transform="rotate(45 70 50)" fill="currentColor" />
+            </svg>
+            <span>Coach is reading along</span>
+          </div>
+        </div>
+        <span class="watermark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="220" height="220">
+            <line x1="20" y1="50" x2="80" y2="50" stroke="currentColor" stroke-width="6" stroke-linecap="round" />
+            <rect x="18" y="38" width="24" height="24" rx="3" transform="rotate(45 30 50)" fill="currentColor" />
+            <rect x="58" y="38" width="24" height="24" rx="3" transform="rotate(45 70 50)" fill="currentColor" />
+          </svg>
+        </span>
+      </aside>
     </div>
-    <p class="footnote">
-      Anchor is a communication coach, not a therapist. It does not provide medical or
-      therapeutic advice.
-    </p>
   </section>
 
-  <section class="surfaces">
-    <h2>Two places to talk. One coach who knows your story.</h2>
-    <div class="grid">
-      <article class="card">
-        <h3>Reflect</h3>
-        <p class="card-tag">Private — just you and the coach.</p>
-        <p>
-          Import your WhatsApp or iMessage history and start right away. Reflect is
-          your private space to process a hard moment, draft what you want to say,
-          or just be heard. Your partner never sees Reflect.
-        </p>
-      </article>
-      <article class="card">
-        <h3>Together</h3>
-        <p class="card-tag">Joint — you, your partner, and the coach.</p>
-        <p>
-          When you're ready, invite your partner. Together is a shared chat where
-          the coach is in the room with both of you — never adjudicating, never
-          taking sides, helping you hear each other.
-        </p>
-      </article>
+  <!-- Two surfaces -------------------------------------------------------- -->
+  <section class="band band-paper-1">
+    <div class="shell">
+      <header class="section-head">
+        <p class="eyebrow">Two surfaces</p>
+        <h2>Two places to talk. One coach who knows your story.</h2>
+      </header>
+
+      <div class="surfaces">
+        <article class="surface">
+          <div class="surface-head">
+            <span class="surface-tag tag-private">Private</span>
+            <h3>Reflect</h3>
+          </div>
+          <p>
+            Import your WhatsApp or iMessage history and start right away.
+            Reflect is your private space to process a hard moment, draft
+            what you want to say, or just be heard. Your partner never sees
+            Reflect.
+          </p>
+          <ul class="surface-list">
+            <li>Just you and the coach</li>
+            <li>Grounded in your real chat history</li>
+            <li>Always private — invitation never required</li>
+          </ul>
+        </article>
+
+        <article class="surface">
+          <div class="surface-head">
+            <span class="surface-tag tag-joint">Joint</span>
+            <h3>Together</h3>
+          </div>
+          <p>
+            When you're ready, invite your partner. Together is a shared
+            chat where the coach is in the room with both of you — never
+            adjudicating, never taking sides, helping you hear each other.
+          </p>
+          <ul class="surface-list">
+            <li>You, your partner, and the coach</li>
+            <li>Coach steers toward understanding, not winning</li>
+            <li>Reflect stays private; only Together is shared</li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
-  <section class="importer">
-    <h2>Bringing your story with you.</h2>
-    <p>
-      Anchor is grounded in your actual chat history — not a blank slate. On a Mac?
-      Use AnchorImporter to bring your iMessage thread across in one step.
-    </p>
-    <p>
-      <a href="/mac" class="cta-link">Download AnchorImporter for macOS &rarr;</a>
-    </p>
+  <!-- How it works -------------------------------------------------------- -->
+  <section class="band">
+    <div class="shell">
+      <header class="section-head">
+        <p class="eyebrow">How it works</p>
+        <h2>Quiet to start. Together when you're ready.</h2>
+      </header>
+
+      <ol class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <h3>Bring your story</h3>
+          <p>
+            Import your WhatsApp or iMessage history. The coach reads what's
+            already there — months of context, not a blank slate.
+          </p>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <h3>Reflect alone</h3>
+          <p>
+            Talk it through privately. Draft what you want to say. Get a
+            second perspective before you speak. Nothing leaves Reflect.
+          </p>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <h3>Invite your partner</h3>
+          <p>
+            When the moment is right, invite your partner. Together opens —
+            same coach, now in the room with both of you.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Importer ------------------------------------------------------------ -->
+  <section class="band band-paper-1 importer">
+    <div class="shell importer-grid">
+      <div>
+        <p class="eyebrow">macOS helper</p>
+        <h2>Bring your iMessage thread across in one step.</h2>
+        <p class="lede">
+          AnchorImporter is a small notarized macOS app that imports your
+          iMessage thread with your partner. Run it once, upload over an
+          encrypted connection, then quit it.
+        </p>
+        <p class="cta-row">
+          <a href="/mac" class="btn btn-primary">Download AnchorImporter &rarr;</a>
+        </p>
+      </div>
+
+      <div class="importer-card" aria-hidden="true">
+        <div class="importer-card-head">
+          <span class="dot dot-green"></span>
+          AnchorImporter
+        </div>
+        <div class="importer-rows">
+          <div class="row">
+            <span class="row-label">Source</span>
+            <span class="row-value">Messages.app · chat.db</span>
+          </div>
+          <div class="row">
+            <span class="row-label">Thread</span>
+            <span class="row-value">Partner</span>
+          </div>
+          <div class="row">
+            <span class="row-label">Status</span>
+            <span class="row-value row-ok">Uploaded · encrypted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA --------------------------------------------------------- -->
+  <section class="band band-ink closing">
+    <div class="shell closing-inner">
+      <h2>Ready to lower the temperature?</h2>
+      <p class="lede">
+        Install Anchor, import your history, and try Reflect tonight. Invite
+        your partner whenever you're ready.
+      </p>
+      <div class="cta-row">
+        <a href="#" class="badge" aria-label="Download Anchor on the App Store">
+          <img src="/badges/app-store.svg" alt="Download on the App Store" width="180" height="60" />
+        </a>
+        <a href="#" class="badge" aria-label="Get Anchor on Google Play">
+          <img src="/badges/google-play.svg" alt="Get it on Google Play" width="180" height="60" />
+        </a>
+      </div>
+    </div>
   </section>
 </Base>
 
 <style>
+  /* ---- Hero ---------------------------------------------------------- */
   .hero {
-    padding: var(--s14) 0 var(--s10);
+    position: relative;
+    padding: var(--s14) 0 var(--s14);
+    background:
+      radial-gradient(1200px 600px at 85% -10%, var(--accent-soft) 0%, transparent 60%),
+      linear-gradient(180deg, var(--paper-0) 0%, var(--paper-1) 100%);
+    overflow: hidden;
   }
-  .eyebrow {
-    margin: 0 0 var(--s2);
-    color: var(--accent);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    font-size: 0.875rem;
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--ink-1), transparent);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--s14);
+    align-items: center;
   }
   .hero h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
-    color: var(--ink-9);
-    max-width: 22ch;
+    max-width: 16ch;
+    margin: 0 0 var(--s5);
   }
-  .lede {
-    font-size: 1.125rem;
-    color: var(--ink-7);
-    max-width: 56ch;
-    margin: 0 0 var(--s8);
+  .hero .lede {
+    margin-bottom: var(--s6);
   }
   .cta-row {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s4);
-    margin-bottom: var(--s6);
+    align-items: center;
+    margin: 0 0 var(--s5);
   }
   .badge {
     display: inline-block;
@@ -101,78 +260,337 @@ import Base from "../layouts/Base.astro";
   .badge:hover {
     transform: translateY(-1px);
   }
-  .badge img {
-    display: block;
-  }
   .footnote {
     color: var(--ink-5);
     font-size: 0.875rem;
     max-width: 56ch;
+    margin: 0;
   }
 
-  .surfaces {
-    padding: var(--s10) 0;
-    border-top: 1px solid var(--ink-1);
+  /* Hero scene */
+  .hero-art {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
-  .surfaces h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    color: var(--ink-9);
-    margin-bottom: var(--s8);
-    max-width: 28ch;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: var(--s5);
-  }
-  .card {
+  .scene {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
     background: var(--paper-0);
     border: 1px solid var(--ink-1);
-    border-radius: var(--r3);
-    padding: var(--s6);
+    border-radius: var(--r4);
+    padding: var(--s5);
+    box-shadow:
+      0 1px 0 rgba(14, 16, 20, 0.04),
+      0 12px 30px -12px rgba(14, 16, 20, 0.18);
+    z-index: 1;
   }
-  .card h3 {
-    margin: 0 0 var(--s2);
-    color: var(--ink-9);
-    font-size: 1.25rem;
-  }
-  .card-tag {
-    margin: 0 0 var(--s4);
+  .scene-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r-pill);
+    background: var(--accent-soft);
     color: var(--accent);
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     font-weight: 600;
-  }
-  .card p:last-child {
-    margin-bottom: 0;
-    color: var(--ink-7);
-  }
-
-  .importer {
-    padding: var(--s10) 0 var(--s14);
-    border-top: 1px solid var(--ink-1);
-  }
-  .importer h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    color: var(--ink-9);
+    letter-spacing: 0.02em;
     margin-bottom: var(--s4);
   }
-  .importer p {
-    color: var(--ink-7);
-    max-width: 56ch;
-    margin: 0 0 var(--s4);
+  .scene-tab .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
   }
-  .cta-link {
-    display: inline-block;
+  .bubble {
+    margin-bottom: var(--s3);
+    max-width: 88%;
+  }
+  .bubble .who {
+    display: block;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-5);
+    margin-bottom: var(--s1);
+  }
+  .bubble p {
+    margin: 0;
+    padding: var(--s3) var(--s4);
+    border-radius: var(--r3);
+    line-height: 1.45;
+    font-size: 0.9375rem;
+  }
+  .bubble-a p {
+    background: var(--paper-2);
+    color: var(--ink-9);
+    border-bottom-left-radius: var(--r1);
+  }
+  .bubble-b {
+    margin-left: auto;
+    text-align: right;
+  }
+  .bubble-b .who {
+    color: var(--accent);
+  }
+  .bubble-b p {
     background: var(--accent);
     color: var(--accent-on);
-    padding: var(--s3) var(--s5);
-    border-radius: var(--r-pill);
-    text-decoration: none;
-    font-weight: 600;
-    transition: background var(--dur-fast) var(--ease-standard);
+    text-align: left;
+    display: inline-block;
+    border-bottom-right-radius: var(--r1);
   }
-  .cta-link:hover {
-    background: var(--accent-hover);
-    color: var(--accent-on);
+  .coach-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    margin-top: var(--s3);
+    padding: var(--s2) var(--s3);
+    border-radius: var(--r-pill);
+    background: var(--paper-1);
+    border: 1px solid var(--ink-1);
+    color: var(--ink-7);
+    font-size: 0.8125rem;
+  }
+  .coach-chip svg {
+    color: var(--accent);
+  }
+  .watermark {
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    color: var(--ink-9);
+    opacity: 0.04;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @media (max-width: 880px) {
+    .hero {
+      padding: var(--s10) 0 var(--s10);
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s10);
+    }
+    .hero-art {
+      order: -1;
+    }
+    .scene {
+      max-width: 480px;
+    }
+    .watermark {
+      right: -20px;
+      bottom: -20px;
+    }
+  }
+
+  /* ---- Section heads ------------------------------------------------- */
+  .section-head {
+    max-width: 36ch;
+    margin: 0 0 var(--s10);
+  }
+  .section-head h2 {
+    margin: 0;
+  }
+
+  /* ---- Surfaces (Reflect / Together) -------------------------------- */
+  .surfaces {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--s6);
+  }
+  .surface {
+    background: var(--paper-0);
+    border: 1px solid var(--ink-1);
+    border-radius: var(--r4);
+    padding: var(--s8);
+    transition:
+      transform var(--dur-base) var(--ease-standard),
+      box-shadow var(--dur-base) var(--ease-standard),
+      border-color var(--dur-base) var(--ease-standard);
+  }
+  .surface:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px -16px rgba(14, 16, 20, 0.18);
+    border-color: color-mix(in srgb, var(--accent) 30%, var(--ink-1));
+  }
+  .surface-head {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    margin-bottom: var(--s4);
+  }
+  .surface-head h3 {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+  .surface-tag {
+    display: inline-block;
+    padding: 2px var(--s3);
+    border-radius: var(--r-pill);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .tag-private {
+    background: var(--paper-2);
+    color: var(--ink-7);
+  }
+  .tag-joint {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .surface > p {
+    color: var(--ink-7);
+    margin: 0 0 var(--s5);
+  }
+  .surface-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px dashed var(--ink-1);
+    padding-top: var(--s4);
+  }
+  .surface-list li {
+    position: relative;
+    padding: var(--s2) 0 var(--s2) var(--s5);
+    color: var(--ink-7);
+    font-size: 0.9375rem;
+  }
+  .surface-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(50% - 4px);
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    transform: rotate(45deg);
+    border-radius: 1px;
+  }
+
+  /* ---- How it works -------------------------------------------------- */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--s6);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+  }
+  .steps > li {
+    padding: var(--s6) var(--s5);
+    border-top: 2px solid var(--accent);
+    background: var(--paper-1);
+    border-radius: 0 0 var(--r3) var(--r3);
+  }
+  .steps h3 {
+    margin: var(--s3) 0 var(--s2);
+    font-size: 1.25rem;
+  }
+  .steps p {
+    color: var(--ink-7);
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  .step-num {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  /* ---- Importer band ------------------------------------------------- */
+  .importer-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--s10);
+    align-items: center;
+  }
+  .importer-grid .lede {
+    margin-bottom: var(--s5);
+  }
+  .importer-card {
+    background: var(--paper-0);
+    border: 1px solid var(--ink-1);
+    border-radius: var(--r4);
+    padding: var(--s5);
+    box-shadow: 0 12px 30px -16px rgba(14, 16, 20, 0.16);
+    font-size: 0.9375rem;
+  }
+  .importer-card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--s2);
+    padding-bottom: var(--s4);
+    margin-bottom: var(--s4);
+    border-bottom: 1px solid var(--ink-1);
+    font-weight: 600;
+    color: var(--ink-9);
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink-3);
+  }
+  .dot-green {
+    background: var(--positive);
+    box-shadow: 0 0 0 3px var(--positive-soft);
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--s2) 0;
+    color: var(--ink-7);
+  }
+  .row + .row {
+    border-top: 1px dashed var(--ink-1);
+  }
+  .row-label {
+    color: var(--ink-5);
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .row-value {
+    color: var(--ink-9);
+  }
+  .row-ok {
+    color: var(--positive);
+    font-weight: 600;
+  }
+
+  @media (max-width: 880px) {
+    .importer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--s8);
+    }
+  }
+
+  /* ---- Closing CTA --------------------------------------------------- */
+  .closing-inner {
+    text-align: center;
+    max-width: 720px;
+  }
+  .closing-inner h2 {
+    margin-bottom: var(--s4);
+  }
+  .closing-inner .lede {
+    margin: 0 auto var(--s6);
+    color: var(--paper-2);
+  }
+  .closing .cta-row {
+    justify-content: center;
+    margin: 0;
   }
 </style>

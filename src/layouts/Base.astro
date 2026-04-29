@@ -17,16 +17,33 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  // When true, the layout does not wrap children in a max-width shell —
+  // the page is expected to manage its own bands and shells.
+  bare?: boolean;
+  // When true, content is wrapped in a narrower 720px shell suitable for
+  // long-form prose (legal, support, mac install steps).
+  narrow?: boolean;
 }
 
 const {
   title = "Anchor — a calmer place to talk",
   description = "Anchor is a communication coach for couples. Not a therapist, not medical advice — just a calmer place to talk.",
   ogImage = "/og/home.png",
+  bare = false,
+  narrow = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://team-anchor.com").toString();
 const ogImageURL = new URL(ogImage, Astro.site ?? "https://team-anchor.com").toString();
+
+// Primary nav. Couples-only product per ADR 018; no co-parenting surface.
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const navItems = [
+  { href: "/", label: "For couples" },
+  { href: "/mac", label: "AnchorImporter" },
+  { href: "/support", label: "Support" },
+];
+const isActive = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(href + "/"));
 ---
 
 <!doctype html>
@@ -37,6 +54,8 @@ const ogImageURL = new URL(ogImage, Astro.site ?? "https://team-anchor.com").toS
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonicalURL} />
 
     <meta property="og:title" content={title} />
@@ -52,36 +71,234 @@ const ogImageURL = new URL(ogImage, Astro.site ?? "https://team-anchor.com").toS
     <meta name="twitter:image" content={ogImageURL} />
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/brand/anchor.svg" />
   </head>
   <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
     <header class="site-header">
-      <a href="/" class="brand">Anchor</a>
+      <div class="shell site-header-inner">
+        <a href="/" class="brand" aria-label="Anchor — home">
+          <svg class="brand-mark" viewBox="0 0 100 100" width="28" height="28" aria-hidden="true" focusable="false">
+            <line x1="20" y1="50" x2="80" y2="50" class="brand-bar" stroke-width="8" stroke-linecap="round" />
+            <rect class="brand-tip" x="18" y="38" width="24" height="24" rx="3" transform="rotate(45 30 50)" />
+            <rect class="brand-tip" x="58" y="38" width="24" height="24" rx="3" transform="rotate(45 70 50)" />
+          </svg>
+          <span class="brand-word">Anchor</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            {navItems.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  class:list={[isActive(item.href) && "active"]}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </header>
-    <main>
-      <slot />
+
+    <main id="main">
+      {bare ? <slot /> : <div class="shell page"><slot /></div>}
     </main>
+
     <footer class="site-footer">
-      <small>&copy; {new Date().getFullYear()} Anchor. A communication coach, not a therapist.</small>
+      <div class="shell site-footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="brand brand-footer" aria-label="Anchor — home">
+            <svg class="brand-mark" viewBox="0 0 100 100" width="22" height="22" aria-hidden="true" focusable="false">
+              <line x1="20" y1="50" x2="80" y2="50" class="brand-bar" stroke-width="8" stroke-linecap="round" />
+              <rect class="brand-tip" x="18" y="38" width="24" height="24" rx="3" transform="rotate(45 30 50)" />
+              <rect class="brand-tip" x="58" y="38" width="24" height="24" rx="3" transform="rotate(45 70 50)" />
+            </svg>
+            <span class="brand-word">Anchor</span>
+          </a>
+          <p class="footer-tag">A calmer place for couples to talk.</p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <div class="footer-col">
+            <h4>Product</h4>
+            <ul>
+              <li><a href="/">For couples</a></li>
+              <li><a href="/mac">AnchorImporter</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Help</h4>
+            <ul>
+              <li><a href="/support">Support</a></li>
+              <li><a href="/privacy">Privacy</a></li>
+              <li><a href="/terms">Terms</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="mailto:support@team-anchor.com">support@team-anchor.com</a></li>
+              <li><a href="mailto:partners@team-anchor.com">partners@team-anchor.com</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="shell site-footer-base">
+        <small>&copy; {new Date().getFullYear()} Anchor. A communication coach, not a therapist. No medical or therapeutic advice.</small>
+      </div>
     </footer>
 
     <style>
-      .site-header {
-        padding: var(--s5);
-        max-width: 960px;
-        margin: 0 auto;
-      }
+      /* ---- Brand mark, theme-aware via currentColor + accent ---- */
       .brand {
-        font-weight: 600;
-        font-size: 1.125rem;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--s2);
+        text-decoration: none;
         color: var(--ink-9);
+        font-weight: 600;
+      }
+      .brand:hover {
+        color: var(--ink-9);
+      }
+      .brand-mark .brand-bar {
+        stroke: var(--accent);
+      }
+      .brand-mark .brand-tip {
+        fill: var(--ink-9);
+      }
+      .brand-word {
+        font-family: "Iowan Old Style", "Charter", "Source Serif Pro", Georgia, serif;
+        font-size: 1.1875rem;
+        letter-spacing: -0.01em;
+      }
+
+      /* ---- Header ---- */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--paper-0) 88%, transparent);
+        backdrop-filter: saturate(140%) blur(10px);
+        -webkit-backdrop-filter: saturate(140%) blur(10px);
+        border-bottom: 1px solid color-mix(in srgb, var(--ink-1) 60%, transparent);
+      }
+      .site-header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--s5);
+        padding: var(--s4) var(--s5);
+      }
+      .site-nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .site-nav a {
+        display: inline-block;
+        padding: var(--s2) var(--s3);
+        color: var(--ink-7);
+        text-decoration: none;
+        border-radius: var(--r-pill);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+      }
+      .site-nav a:hover {
+        background: var(--paper-1);
+        color: var(--ink-9);
+      }
+      .site-nav a.active {
+        color: var(--ink-9);
+        background: var(--accent-soft);
+      }
+
+      @media (max-width: 540px) {
+        .site-header-inner {
+          padding: var(--s3) var(--s4);
+        }
+        .site-nav a {
+          padding: var(--s2) var(--s2);
+          font-size: 0.875rem;
+        }
+      }
+
+      /* ---- Footer ---- */
+      .site-footer {
+        margin-top: var(--s14);
+        padding: var(--s10) 0 var(--s8);
+        background: var(--paper-1);
+        border-top: 1px solid var(--ink-1);
+        color: var(--ink-7);
+      }
+      .site-footer-inner {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) 2fr;
+        gap: var(--s10);
+        align-items: start;
+        padding-bottom: var(--s8);
+      }
+      .footer-tag {
+        margin: var(--s3) 0 0;
+        max-width: 28ch;
+        color: var(--ink-5);
+        font-size: 0.9375rem;
+      }
+      .footer-nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--s8);
+      }
+      .footer-col h4 {
+        margin: 0 0 var(--s3);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--ink-5);
+      }
+      .footer-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--s2);
+      }
+      .footer-col a {
+        color: var(--ink-7);
         text-decoration: none;
       }
-      .site-footer {
-        padding: var(--s8) var(--s5);
-        max-width: 960px;
-        margin: 0 auto;
-        color: var(--ink-5);
+      .footer-col a:hover {
+        color: var(--accent);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .site-footer-base {
+        padding-top: var(--s5);
         border-top: 1px solid var(--ink-1);
+        color: var(--ink-5);
+      }
+      @media (max-width: 720px) {
+        .site-footer-inner {
+          grid-template-columns: 1fr;
+          gap: var(--s8);
+        }
+        .footer-nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: var(--s6);
+        }
       }
     </style>
   </body>

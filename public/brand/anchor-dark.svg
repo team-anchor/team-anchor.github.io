@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Anchor">
+  <title>Anchor mark, dark</title>
+  <!-- Tether-Diamond, dark theme. Use on paper-0 dark (#0E1014) or
+       any dark surface. Diamonds in cream ink, bar in petrol-light.
+       Construction: see brand.md § Mark. -->
+  <line x1="20" y1="50" x2="80" y2="50" stroke="#6FA8C2" stroke-width="8" stroke-linecap="round"/>
+  <rect x="18" y="38" width="24" height="24" rx="3" transform="rotate(45 30 50)" fill="#F4F3F0"/>
+  <rect x="58" y="38" width="24" height="24" rx="3" transform="rotate(45 70 50)" fill="#F4F3F0"/>
+</svg>

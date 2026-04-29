@@ -37,7 +37,7 @@ const sha256 = "<SHA256_FROM_RELEASE>";
     </p>
 
     <p class="cta-row">
-      <a class="cta" href={downloadUrl} rel="noopener">
+      <a class="btn btn-primary" href={downloadUrl} rel="noopener">
         Download AnchorImporter for macOS
       </a>
     </p>
@@ -149,26 +149,19 @@ const sha256 = "<SHA256_FROM_RELEASE>";
   .cta-row {
     margin-top: var(--s5);
   }
-  .cta {
-    display: inline-block;
-    padding: var(--s3) var(--s5);
-    background: var(--ink-9);
-    color: var(--paper, #fff);
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: 600;
-  }
   .meta {
     color: var(--ink-5);
     font-size: 0.9375rem;
     margin-top: var(--s2);
   }
   .sha {
-    background: var(--ink-1);
+    background: var(--paper-2);
+    color: var(--ink-9);
     padding: var(--s3);
-    border-radius: 6px;
+    border-radius: var(--r2);
     overflow-x: auto;
     font-size: 0.875rem;
+    border: 1px solid var(--ink-1);
   }
   .steps {
     list-style: none;
